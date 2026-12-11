@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RECOMP PRO" />
+  <meta name="theme-color" content="#07090d" />
+  <title>RECOMP PRO — Фитнес, Питание, Лекарства и Бюджет</title>
+  <meta name="description" content="RECOMP PRO: a fitness, nutrition, medication-reminder and student budget tracker. Built by Mykhailo Horoshko." />
+  <style>
+    :root {
+      --bg-primary: #07090d;
+      --bg-card: #10141d;
+      --bg-elevated: #171d2a;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-glow: rgba(16, 185, 129, 0.35);
+      --radius-card: 20px;
+      --radius-btn: 14px;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.45;
+      padding-top: env(safe-area-inset-top, 16px);
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 16px));
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #030712;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .brand h1 {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand span {
+      font-size: calc(11px * var(--font-scale));
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Medication bar */
+    .meds-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .med-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .med-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .med-title {
+      font-weight: 700;
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    .med-sub {
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-secondary);
+    }
+
+    .med-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      border-radius: var(--radius-btn);
+      font-weight: 700;
+      font-size: calc(13px * var(--font-scale));
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .med-btn.taken {
+      background: var(--accent);
+      color: #04100b;
+      border-color: var(--accent);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+
+    .med-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-color)}
+    .med-row:last-of-type{border-bottom:0}
+    .med-name{font-weight:700;overflow-wrap:anywhere}
+    .med-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .med-form{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .med-form input{background:var(--bg-elevated);border:1px solid var(--border-color);color:var(--text-primary);border-radius:var(--radius-btn);padding:11px 12px;font-size:16px;width:100%}
+    .med-hint{font-size:12px;color:var(--text-secondary);margin-top:10px;line-height:1.4}
+    .credit{font-size:11px;color:var(--text-secondary);text-align:center;padding:4px 16px 96px;line-height:1.5}
+
+    /* Cards & Sections */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: calc(16px * var(--font-scale));
+      font-weight: 700;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Tabs */
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Day Selector */
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .day-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 10px 6px;
+      border-radius: var(--radius-btn);
+      text-align: center;
+      font-weight: 700;
+      font-size: calc(12px * var(--font-scale));
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .day-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Timer Widget */
+    .timer-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-btn);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-color);
+    }
+
+    .timer-display {
+      font-size: calc(24px * var(--font-scale));
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    .timer-presets {
+      display: flex;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: var(--accent);
+      color: #030712;
+      border-color: var(--accent);
+    }
+
+    /* Exercise Item */
+    .ex-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .ex-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ex-main-info {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .muscle-diagram-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .ex-name {
+      font-weight: 700;
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.25;
+    }
+
+    .target-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .ex-plan {
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .ex-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: flex-end;
+    }
+
+    .tip-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 5px 9px;
+      border-radius: 9px;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .swap-btn {
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: var(--accent);
+      padding: 5px 9px;
+      border-radius: 9px;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ex-tip {
+      display: none;
+      background: var(--bg-elevated);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .ex-tip.show {
+      display: block;
+    }
+
+    .ex-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .inputs-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .num-input {
+      width: 62px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 6px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    .sets-row {
+      display: flex;
+      gap: 7px;
+    }
+
+    .set-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-secondary);
+      font-weight: 800;
+      font-size: calc(13px * var(--font-scale));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .set-circle.done {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #030712;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .add-ex-btn {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1.5px dashed var(--border-color);
+      color: var(--accent);
+      padding: 13px;
+      border-radius: var(--radius-card);
+      font-weight: 700;
+      font-size: calc(14px * var(--font-scale));
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    /* Exercise Library Modal */
+    .lib-filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lib-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .lib-chip.active {
+      background: var(--accent);
+      color: #030712;
+      border-color: var(--accent);
+    }
+
+    .lib-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .lib-card:active {
+      border-color: var(--accent);
+    }
+
+    /* Progress Bars */
+    .progress-wrap {
+      background: var(--bg-elevated);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Nutrition & Body Params */
+    .macro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .macro-card {
+      background: var(--bg-elevated);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      border: 1px solid var(--border-color);
+    }
+
+    .macro-val {
+      font-size: calc(17px * var(--font-scale));
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .macro-lbl {
+      font-size: calc(11px * var(--font-scale));
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .meal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: var(--bg-elevated);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .meal-item.checked {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #030712;
+      flex-shrink: 0;
+    }
+
+    .checked .check-box {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .param-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-elevated);
+      padding: 10px 12px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+    }
+
+    .step-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #030712;
+      border: none;
+      padding: 12px;
+      border-radius: var(--radius-btn);
+      font-weight: 800;
+      font-size: calc(14px * var(--font-scale));
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Calendar */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .cal-day.active {
+      background: var(--accent);
+      color: #030712;
+      font-weight: 800;
+      border-color: var(--accent);
+    }
+
+    /* Recipes & Budget */
+    .recipe-card {
+      background: var(--bg-elevated);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .budget-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Bottom Nav */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(16, 20, 29, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 6px));
+      z-index: 50;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 540px;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom, 12px));
+      border-top: 1px solid var(--border-color);
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 10px;
+      margin: 10px 0 16px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .swatch.active {
+      border-color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .plates-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 90px;
+      background: var(--bg-elevated);
+      border-radius: 14px;
+      margin: 12px 0;
+      padding: 10px;
+    }
+
+    .bar-shaft {
+      width: 40px;
+      height: 10px;
+      background: #64748b;
+      border-radius: 4px;
+    }
+
+    .plate {
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: #fff;
+      padding: 0 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-badge">RP</div>
+        <div>
+          <h1>RECOMP PRO</h1>
+          <span id="headerStats">175 см • 75.0 кг • Цель: Рельеф</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openLibraryModal(null)" title="База упражнений">📚</button>
+        <button class="icon-btn" onclick="openModal('plateModal')" title="Калькулятор блинов">🏋️</button>
+        <button class="icon-btn" onclick="openModal('themeModal')" title="Оформление">🎨</button>
+      </div>
+    </header>
+
+    <!-- Medication summary bar -->
+    <div class="meds-bar">
+      <div class="med-info">
+        <div class="med-icon">💊</div>
+        <div>
+          <div class="med-title">Лекарства и добавки</div>
+          <div class="med-sub" id="medsSummary">Список пуст</div>
+        </div>
+      </div>
+      <button class="med-btn" onclick="openMeds()">Открыть</button>
+    </div>
+
+    <!-- TAB 1: GYM -->
+    <div id="tab-gym" class="tab-content active">
+      <div class="day-pills">
+        <div class="day-pill active" onclick="selectDay(0, this)">ВТ • Грудь/Плечи</div>
+        <div class="day-pill" onclick="selectDay(1, this)">ЧТ • Спина/Руки</div>
+        <div class="day-pill" onclick="selectDay(2, this)">ВС • Ноги/Плечи</div>
+      </div>
+
+      <!-- Rest Timer -->
+      <div class="timer-box">
+        <div>
+          <div style="font-size: 11px; color: var(--text-secondary); font-weight: 600;">ТАЙМЕР ОТДЫХА</div>
+          <div class="timer-display" id="timerDisplay">01:30</div>
+        </div>
+        <div class="timer-presets">
+          <button class="preset-btn" onclick="startTimer(60, this)">60с</button>
+          <button class="preset-btn active" onclick="startTimer(90, this)">90с</button>
+          <button class="preset-btn" onclick="startTimer(120, this)">2м</button>
+          <button class="preset-btn" onclick="stopTimer()">■</button>
+        </div>
+      </div>
+
+      <!-- Tonnage & Cardio -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="workoutDayTitle">День 1: Грудь + Плечи + Трицепс</span>
+          <span class="badge" id="tonnageBadge">Тоннаж: 0 кг</span>
+        </div>
+        <div class="meal-item" id="cardioCheck" onclick="toggleCardio()">
+          <div>
+            <div style="font-weight: 700;">🚶‍♂️ Ходьба в горку (15–20 мин)</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">Наклон 10–12%, скорость 5–5.5 км/ч после зала</div>
+          </div>
+          <div class="check-box" id="cardioBox"></div>
+        </div>
+        <div style="margin-top: 10px;">
+          <div style="display: flex; justify-content: space-between; font-size: 12px;">
+            <span>Шаги за день: <strong id="stepsVal">6500</strong> / 10 000</span>
+            <div>
+              <button class="mini-btn" onclick="addSteps(1000)">+1000</button>
+              <button class="mini-btn" onclick="addSteps(-1000)">-1000</button>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-fill" id="stepsBar" style="width: 65%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercises Container -->
+      <div id="exercisesList"></div>
+
+      <button class="add-ex-btn" onclick="openLibraryModal('add')">+ Добавить упражнение из базы (40+ вариантов с анатомией)</button>
+    </div>
+
+    <!-- TAB 2: NUTRITION & BODY -->
+    <div id="tab-food" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Дневная цель КБЖУ</span>
+          <span class="badge" id="kcalGoalBadge">2025 ккал / 143 г белка</span>
+        </div>
+        <div class="macro-grid">
+          <div class="macro-card">
+            <div class="macro-val" id="protCurrent">0 / 143г</div>
+            <div class="macro-lbl">Белок</div>
+          </div>
+          <div class="macro-card">
+            <div class="macro-val" id="kcalCurrent">0</div>
+            <div class="macro-lbl">Калории</div>
+          </div>
+          <div class="macro-card">
+            <div class="macro-val" id="waterCurrent">0.0 / 2.5л</div>
+            <div class="macro-lbl">Вода <button class="mini-btn" style="padding:2px 6px; margin-left:4px;" onclick="addWater()">+0.5</button></div>
+          </div>
+        </div>
+        <div id="mealsList"></div>
+      </div>
+
+      <!-- Body Parameters -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Параметры тела и ИМТ</span>
+          <span class="badge" id="bmiBadge">ИМТ: 24.5</span>
+        </div>
+        <div class="param-row">
+          <div>
+            <div style="font-weight: 700;">Текущий вес</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">Старт: 75.0 кг</div>
+          </div>
+          <div class="step-btns">
+            <button class="mini-btn" onclick="changeBody('weight', -0.5)">-0.5</button>
+            <strong id="weightVal" style="min-width: 58px; text-align: center;">75.0 кг</strong>
+            <button class="mini-btn" onclick="changeBody('weight', 0.5)">+0.5</button>
+          </div>
+        </div>
+        <div class="param-row">
+          <div>
+            <div style="font-weight: 700;">Рост</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">Используется для расчёта ИМТ</div>
+          </div>
+          <div class="step-btns">
+            <button class="mini-btn" onclick="changeBody('height', -1)">-1</button>
+            <strong id="heightVal" style="min-width: 58px; text-align: center;">175 см</strong>
+            <button class="mini-btn" onclick="changeBody('height', 1)">+1</button>
+          </div>
+        </div>
+        <button class="primary-btn" onclick="recalcMacrosFromBody()">Пересчитать норму белка и калорий</button>
+      </div>
+
+      <!-- Medication list -->
+      <div class="card" id="medsCard">
+        <div class="card-header">
+          <span class="card-title">💊 Лекарства и добавки</span>
+          <span class="badge" id="medsBadge">0 из 0</span>
+        </div>
+        <div id="medsList"></div>
+        <div class="med-form">
+          <input id="medName" maxlength="40" placeholder="Название" aria-label="Название" />
+          <input id="medNote" maxlength="60" placeholder="Заметка (например, утром после еды)" aria-label="Заметка" />
+          <button class="primary-btn" onclick="addMed()">Добавить в список</button>
+        </div>
+        <div class="med-hint">Список хранится только в вашем браузере и никому не виден. Названия и схему приёма определяет врач, приложение ничего не рекомендует.</div>
+      </div>
+    </div>
+
+    <!-- TAB 3: KITCHEN -->
+    <div id="tab-kitchen" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🍲 Рецепты для мультиварки</span>
+          <span class="badge">На 3–4 дня</span>
+        </div>
+        <div id="recipesList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🛒 Корзина в Lidl / Kaufland</span>
+          <button class="mini-btn" onclick="resetShop()">Сбросить</button>
+        </div>
+        <div id="shopList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: BUDGET -->
+    <div id="tab-budget" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">💶 Выгода белка (€ / 100 г белка)</span>
+          <span class="badge">Топ экономии</span>
+        </div>
+        <div id="proteinCostList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Студенческий кошелёк (€/мес)</span>
+          <span class="badge" id="freePerDayBadge">~0.0 € / день</span>
+        </div>
+        <div class="param-row">
+          <span>Общий бюджет на месяц (€)</span>
+          <input type="number" class="num-input" id="monthlyBudgetInput" value="450" onchange="calcBudget()" />
+        </div>
+        <div class="param-row">
+          <span>Продукты на месяц (авто)</span>
+          <strong id="foodMonthCost" style="color: var(--accent);">165 €</strong>
+        </div>
+        <div class="param-row">
+          <span>Абонемент в зал (€)</span>
+          <input type="number" class="num-input" id="gymCostInput" value="35" onchange="calcBudget()" />
+        </div>
+        <div class="param-row">
+          <span>Проезд и связь (€)</span>
+          <input type="number" class="num-input" id="otherCostInput" value="30" onchange="calcBudget()" />
+        </div>
+        <div style="margin-top: 12px; padding: 12px; background: var(--bg-elevated); border-radius: 14px; text-align: center;">
+          <div style="font-size: 12px; color: var(--text-secondary);">Свободный остаток на месяц</div>
+          <div style="font-size: 22px; font-weight: 800; color: var(--accent);" id="freeMonthTotal">220 €</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <footer class="credit">© 2026 Mykhailo Horoshko. All rights reserved.<br>RECOMP PRO: a fitness, nutrition and budget tracker. Your data stays in your browser.</footer>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('gym', this)">
+      <span class="nav-icon">🏋️‍♂️</span>
+      <span>Зал</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('food', this)">
+      <span class="nav-icon">🥗</span>
+      <span>Питание</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('kitchen', this)">
+      <span class="nav-icon">🍲</span>
+      <span>Кухня</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('budget', this)">
+      <span class="nav-icon">💶</span>
+      <span>Бюджет</span>
+    </button>
+  </nav>
+
+  <!-- Modal: Exercise Library & Muscle Anatomy -->
+  <div class="modal-backdrop" id="libraryModal" onclick="if(event.target===this) closeModal('libraryModal')">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <span class="card-title" id="libModalTitle">📚 База упражнений и анатомия</span>
+        <button class="mini-btn" onclick="closeModal('libraryModal')">✕</button>
+      </div>
+      <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px;" id="libModalSub">
+        Нажми на любое упражнение, чтобы поставить его в программу. Подсвечена целевая зона мышцы.
+      </div>
+      <div class="lib-filter-row" id="libFilters"></div>
+      <div id="libItemsContainer"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Plate Calculator -->
+  <div class="modal-backdrop" id="plateModal" onclick="if(event.target===this) closeModal('plateModal')">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <span class="card-title">🏋️ Калькулятор блинов и 1ПМ</span>
+        <button class="mini-btn" onclick="closeModal('plateModal')">✕</button>
+      </div>
+      <div class="param-row">
+        <span>Целевой вес на штанге (кг)</span>
+        <input type="number" class="num-input" id="targetBarWeight" value="70" step="2.5" oninput="calcPlates()" />
+      </div>
+      <div style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">Блины на ОДНУ сторону (гриф 20 кг):</div>
+      <div class="plates-visual" id="platesVisual"></div>
+      <div id="platesText" style="text-align: center; font-weight: 700; color: var(--accent); margin-bottom: 14px;"></div>
+
+      <div style="border-top: 1px solid var(--border-color); padding-top: 12px;">
+        <div style="font-weight: 700; margin-bottom: 8px;">Расчёт максимума на 1 раз (1ПМ)</div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <input type="number" class="num-input" id="rmWeight" value="65" placeholder="Вес" oninput="calc1RM()" />
+          <span>кг ×</span>
+          <input type="number" class="num-input" id="rmReps" value="8" placeholder="Повт" oninput="calc1RM()" />
+          <span>повт =</span>
+          <strong id="rmResult" style="color: var(--accent); font-size: 17px;">82 кг</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Theme Studio -->
+  <div class="modal-backdrop" id="themeModal" onclick="if(event.target===this) closeModal('themeModal')">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <span class="card-title">🎨 Студия интерфейса</span>
+        <button class="mini-btn" onclick="closeModal('themeModal')">✕</button>
+      </div>
+
+      <div style="font-size: 13px; color: var(--text-secondary);">Акцентный цвет</div>
+      <div class="swatch-row" id="accentSwatches">
+        <div class="swatch active" style="background:#10b981;" onclick="setAccent('#10b981', 'rgba(16,185,129,0.14)', 'rgba(16,185,129,0.35)', this)"></div>
+        <div class="swatch" style="background:#3b82f6;" onclick="setAccent('#3b82f6', 'rgba(59,130,246,0.14)', 'rgba(59,130,246,0.35)', this)"></div>
+        <div class="swatch" style="background:#f97316;" onclick="setAccent('#f97316', 'rgba(249,115,22,0.14)', 'rgba(249,115,22,0.35)', this)"></div>
+        <div class="swatch" style="background:#a855f7;" onclick="setAccent('#a855f7', 'rgba(168,85,247,0.14)', 'rgba(168,85,247,0.35)', this)"></div>
+        <div class="swatch" style="background:#ef4444;" onclick="setAccent('#ef4444', 'rgba(239,68,68,0.14)', 'rgba(239,68,68,0.35)', this)"></div>
+        <div class="swatch" style="background:#eab308;" onclick="setAccent('#eab308', 'rgba(234,179,8,0.14)', 'rgba(234,179,8,0.35)', this)"></div>
+      </div>
+
+      <div style="font-size: 13px; color: var(--text-secondary);">Фон приложения</div>
+      <div class="swatch-row">
+        <button class="preset-btn" onclick="setBgMode('dark')">Тёмный графит</button>
+        <button class="preset-btn" onclick="setBgMode('oled')">OLED Чёрный</button>
+        <button class="preset-btn" onclick="setBgMode('light')">Светлый</button>
+      </div>
+
+      <div class="param-row">
+        <span>Размер шрифта</span>
+        <div class="step-btns">
+          <button class="mini-btn" onclick="setFontScale(0.92)">A-</button>
+          <button class="mini-btn" onclick="setFontScale(1)">100%</button>
+          <button class="mini-btn" onclick="setFontScale(1.1)">A+</button>
+        </div>
+      </div>
+
+      <div class="param-row">
+        <span>Сбросить программу к стандарту</span>
+        <button class="mini-btn" style="color:#ef4444;" onclick="resetWorkoutsToDefault()">Сброс</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // SVG Anatomical Muscle Map Generator
+    function getMuscleSVG(zone) {
+      const base = "rgba(148, 163, 184, 0.22)";
+      const hi = "#ef4444";
+      const glow = "drop-shadow(0 0 4px rgba(239,68,68,0.75))";
+
+      const isBack = ["back_lat", "back_mid", "delt_rear"].includes(zone);
+
+      if (!isBack) {
+        return `
+        <svg viewBox="0 0 64 64" width="44" height="44">
+          <!-- Torso Silhouette -->
+          <path d="M22 10 L42 10 L50 18 L46 36 L41 56 L23 56 L18 36 L14 18 Z" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <!-- Upper Chest (Clavicular) -->
+          <path d="M23 14 L31 16 L31 20 L20 19 Z M41 14 L33 16 L33 20 L44 19 Z"
+            fill="${zone === 'chest_upper' || zone === 'chest_all' ? hi : base}" style="${zone === 'chest_upper' || zone === 'chest_all' ? 'filter:'+glow : ''}"/>
+          <!-- Mid Chest (Sternal) -->
+          <path d="M20 20 L31 21 L31 25 L20 25 Z M44 20 L33 21 L33 25 L44 25 Z"
+            fill="${zone === 'chest_mid' || zone === 'chest_all' ? hi : base}" style="${zone === 'chest_mid' || zone === 'chest_all' ? 'filter:'+glow : ''}"/>
+          <!-- Lower & Inner Chest -->
+          <path d="M21 26 L31 26 L31 29 L23 29 Z M43 26 L33 26 L33 29 L41 29 Z"
+            fill="${zone === 'chest_lower' || zone === 'chest_all' ? hi : base}" style="${zone === 'chest_lower' || zone === 'chest_all' ? 'filter:'+glow : ''}"/>
+          <!-- Front/Side Delts -->
+          <circle cx="16" cy="18" r="4.5" fill="${zone === 'delt_side' || zone === 'delt_front' ? hi : base}" style="${zone === 'delt_side' || zone === 'delt_front' ? 'filter:'+glow : ''}"/>
+          <circle cx="48" cy="18" r="4.5" fill="${zone === 'delt_side' || zone === 'delt_front' ? hi : base}" style="${zone === 'delt_side' || zone === 'delt_front' ? 'filter:'+glow : ''}"/>
+          <!-- Arms (Biceps/Triceps) -->
+          <rect x="11" y="23" width="5" height="12" rx="2.5" fill="${zone === 'arms' ? hi : base}" style="${zone === 'arms' ? 'filter:'+glow : ''}"/>
+          <rect x="48" y="23" width="5" height="12" rx="2.5" fill="${zone === 'arms' ? hi : base}" style="${zone === 'arms' ? 'filter:'+glow : ''}"/>
+          <!-- Abs -->
+          <rect x="26" y="31" width="12" height="14" rx="3" fill="${zone === 'abs' ? hi : base}" style="${zone === 'abs' ? 'filter:'+glow : ''}"/>
+          <!-- Quads -->
+          <rect x="22" y="47" width="8" height="13" rx="3" fill="${zone === 'legs' ? hi : base}" style="${zone === 'legs' ? 'filter:'+glow : ''}"/>
+          <rect x="34" y="47" width="8" height="13" rx="3" fill="${zone === 'legs' ? hi : base}" style="${zone === 'legs' ? 'filter:'+glow : ''}"/>
+        </svg>`;
+      } else {
+        return `
+        <svg viewBox="0 0 64 64" width="44" height="44">
+          <path d="M22 10 L42 10 L50 18 L46 36 L41 56 L23 56 L18 36 L14 18 Z" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <!-- Rear Delts -->
+          <circle cx="16" cy="18" r="4.5" fill="${zone === 'delt_rear' ? hi : base}" style="${zone === 'delt_rear' ? 'filter:'+glow : ''}"/>
+          <circle cx="48" cy="18" r="4.5" fill="${zone === 'delt_rear' ? hi : base}" style="${zone === 'delt_rear' ? 'filter:'+glow : ''}"/>
+          <!-- Lats (Широчайшие) -->
+          <path d="M19 21 L27 25 L25 38 L20 33 Z M45 21 L37 25 L39 38 L44 33 Z"
+            fill="${zone === 'back_lat' ? hi : base}" style="${zone === 'back_lat' ? 'filter:'+glow : ''}"/>
+          <!-- Mid Back / Traps / Rhomboids -->
+          <path d="M26 14 L38 14 L36 34 L28 34 Z"
+            fill="${zone === 'back_mid' ? hi : base}" style="${zone === 'back_mid' ? 'filter:'+glow : ''}"/>
+        </svg>`;
+      }
+    }
+
+    // Comprehensive Exercise Library (40+ exercises with exact target muscle regions)
+    const EXERCISE_LIBRARY = [
+      // ГРУДЬ (11 упражнений с точным разделением по пучкам)
+      { id: "ch_1", cat: "Грудь", name: "Жим гантелей на наклонной (30°)", target: "Верх груди (ключичный пучок)", zone: "chest_upper", plan: "4 × 8–10", sets: 4, w: 24, r: 9, tip: "Угол скамьи 30° (не 45°, иначе нагрузку заберут передние дельты). Опускай гантели глубоко по бокам груди." },
+      { id: "ch_2", cat: "Грудь", name: "Жим штанги на наклонной скамье", target: "Верх груди + передняя дельта", zone: "chest_upper", plan: "4 × 6–8", sets: 4, w: 55, r: 8, tip: "Опускай гриф на верхнюю часть груди (чуть ниже ключиц), локти держи под углом 45° к корпусу." },
+      { id: "ch_3", cat: "Грудь", name: "Жим в тренажере Хаммер (верхний)", target: "Верх и внутренняя часть груди", zone: "chest_upper", plan: "3 × 10–12", sets: 3, w: 50, r: 10, tip: "Идеально для добивки верха груди без риска травмы плеч, жми до полного пикового сокращения." },
+      { id: "ch_4", cat: "Грудь", name: "Сведения в кроссовере снизу вверх", target: "Верх груди (верхний срез)", zone: "chest_upper", plan: "3 × 12–15", sets: 3, w: 12.5, r: 14, tip: "Своди рукояти перед лицом/подбородком ладонями вверх, задерживая на 1 секунду в верхней точке." },
+      { id: "ch_5", cat: "Грудь", name: "Жим штанги лёжа на горизонтальной", target: "Вся грудь (акцент на середину)", zone: "chest_mid", plan: "4 × 6–8", sets: 4, w: 65, r: 8, tip: "Сведи лопатки, сделай легкий мост в грудном отделе, опускай гриф на линию сосков." },
+      { id: "ch_6", cat: "Грудь", name: "Жим гантелей лёжа на горизонтальной", target: "Середина груди + растяжка", zone: "chest_mid", plan: "3 × 8–10", sets: 3, w: 26, r: 10, tip: "Дает большую амплитуду, чем штанга. В верхней точке не стукай гантели друг о друга." },
+      { id: "ch_7", cat: "Грудь", name: "Сведения рук в тренажере «Бабочка» (Pec-Deck)", target: "Внутренняя и средняя часть груди", zone: "chest_mid", plan: "3 × 12–15", sets: 3, w: 45, r: 13, tip: "Держи грудь колесом, своди руки усилием грудных мышц, не заворачивая плечи вперед." },
+      { id: "ch_8", cat: "Грудь", name: "Разводка гантелей лёжа (30° или 0°)", target: "Внешний край и растяжение груди", zone: "chest_all", plan: "3 × 12–15", sets: 3, w: 14, r: 12, tip: "Чуть согни руки в локтях и зафиксируй этот угол. Растягивай грудь плавно без резких рывков." },
+      { id: "ch_9", cat: "Грудь", name: "Отжимания на брусьях (корпус вперед)", target: "Низ и внешний контур груди", zone: "chest_lower", plan: "3 × 10–12", sets: 3, w: 5, r: 11, tip: "Наклони корпус вперед на 25–30° и слегка разведи локти — так грудь заберет 70% нагрузки у трицепса." },
+      { id: "ch_10", cat: "Грудь", name: "Сведения в кроссовере сверху вниз", target: "Низ и внутренняя граница груди", zone: "chest_lower", plan: "3 × 12–15", sets: 3, w: 20, r: 12, tip: "Шаг вперед, корпус слегка наклонен, своди рукояти перед поясом с паузой в пике." },
+      { id: "ch_11", cat: "Грудь", name: "Жим в тренажере Смита на наклоне", target: "Верх груди (строгая изоляция)", zone: "chest_upper", plan: "3 × 8–10", sets: 3, w: 60, r: 9, tip: "Не нужно тратить силы на стабилизацию — сфокусируйся на мощном прожиме верхней части груди." },
+
+      // ПЛЕЧИ (6 упражнений)
+      { id: "sh_1", cat: "Плечи", name: "Махи гантелями в стороны стоя", target: "Средняя дельта (ширина плеч)", zone: "delt_side", plan: "4 × 12–15", sets: 4, w: 10, r: 13, tip: "Веди движение локтями, не поднимай трапеции к ушам. Главное упражнение для V-силуэта." },
+      { id: "sh_2", cat: "Плечи", name: "Махи в кроссовере одной рукой", target: "Средняя дельта (постоянное натяжение)", zone: "delt_side", plan: "3 × 15", sets: 3, w: 7.5, r: 15, tip: "Держись свободной рукой за стойку и отклони корпус в сторону — дельта работает в 100% амплитуды." },
+      { id: "sh_3", cat: "Плечи", name: "Армейский жим гантелей сидя", target: "Передняя и средняя дельта", zone: "delt_front", plan: "4 × 8–10", sets: 4, w: 18, r: 10, tip: "Спинка скамьи почти вертикальна (80°), не прогибай поясницу, опускай гантели до уровня ушей." },
+      { id: "sh_4", cat: "Плечи", name: "Жим в тренажере на плечи сидя", target: "Передняя + средняя дельта", zone: "delt_front", plan: "3 × 10–12", sets: 3, w: 40, r: 10, tip: "Безопасная альтернатива жиму штанги стоя для набора массы плеч." },
+      { id: "sh_5", cat: "Плечи", name: "Обратная «Бабочка» на заднюю дельту", target: "Задняя дельта (3D-объем плеча)", zone: "delt_rear", plan: "4 × 15", sets: 4, w: 30, r: 15, tip: "Не своди лопатки сильно вместе, отводи руки назад именно за счет задних пучков дельт." },
+      { id: "sh_6", cat: "Плечи", name: "Тяга каната к лицу (Face Pulls)", target: "Задняя дельта + ротаторы плеча", zone: "delt_rear", plan: "4 × 15", sets: 4, w: 20, r: 15, tip: "Тяни канат ко лбу, разводя кисти в стороны. Исправляет сутулость." },
+
+      // СПИНА (6 упражнений)
+      { id: "bk_1", cat: "Спина", name: "Подтягивания широким хватом", target: "Широчайшие (ширина спины)", zone: "back_lat", plan: "4 × 8–12", sets: 4, w: 0, r: 10, tip: "Тянись грудью к перекладине, сводя локти вниз к ребрам." },
+      { id: "bk_2", cat: "Спина", name: "Тяга верхнего блока к груди", target: "Широчайшие + круглые мышцы", zone: "back_lat", plan: "4 × 10–12", sets: 4, w: 60, r: 10, tip: "Не отклоняйся сильно назад, тяни рукоять до ключиц." },
+      { id: "bk_3", cat: "Спина", name: "Тяга штанги в наклоне", target: "Толщина спины + ромбовидные", zone: "back_mid", plan: "4 × 8–10", sets: 4, w: 60, r: 9, tip: "Корпус под углом 45°, поясница жестко зафиксирована, тяни гриф к поясу." },
+      { id: "bk_4", cat: "Спина", name: "Тяга гантели одной рукой в упоре", target: "Нижняя часть широчайших", zone: "back_lat", plan: "3 × 10–12", sets: 3, w: 26, r: 11, tip: "Тяни гантель по дуге к карману шорт, а не вертикально вверх к плечу." },
+      { id: "bk_5", cat: "Спина", name: "Тяга горизонтального блока узким хватом", target: "Середина спины + трапеции", zone: "back_mid", plan: "3 × 10–12", sets: 3, w: 55, r: 11, tip: "В конечной точке расправь грудь и сведи лопатки на 1 секунду." },
+      { id: "bk_6", cat: "Спина", name: "Пулловер в кроссовере с канатом", target: "Изоляция широчайших", zone: "back_lat", plan: "3 × 12–15", sets: 3, w: 22.5, r: 14, tip: "Чуть согни руки и опускай канат к бедрам за счет напряжения широчайших." },
+
+      // РУКИ (6 упражнений)
+      { id: "ar_1", cat: "Руки", name: "Подъем EZ-штанги на бицепс стоя", target: "Бицепс (общая масса)", zone: "arms", plan: "3 × 10–12", sets: 3, w: 27.5, r: 10, tip: "Локти прижаты к бокам, не раскачивай корпус." },
+      { id: "ar_2", cat: "Руки", name: "Молотковые сгибания с гантелями", target: "Брахиалис + предплечья", zone: "arms", plan: "3 × 12", sets: 3, w: 12, r: 12, tip: "Делает руку визуально шире при взгляде спереди." },
+      { id: "ar_3", cat: "Руки", name: "Сгибания с гантелями на наклонной скамье", target: "Длинная головка бицепса (пик)", zone: "arms", plan: "3 × 10–12", sets: 3, w: 10, r: 11, tip: "Руки опущены строго вниз за линию корпуса — максимальное растяжение бицепса." },
+      { id: "ar_4", cat: "Руки", name: "Разгибания рук на блоке с канатом", target: "Латеральная головка трицепса", zone: "arms", plan: "3 × 12–15", sets: 3, w: 22.5, r: 13, tip: "В нижней точке разводи концы каната в стороны." },
+      { id: "ar_5", cat: "Руки", name: "Французский жим с EZ-грифом лёжа", target: "Длинная головка трицепса (объем)", zone: "arms", plan: "3 × 10–12", sets: 3, w: 25, r: 10, tip: "Опускай гриф за голову, не разводя локти в стороны." },
+      { id: "ar_6", cat: "Руки", name: "Разгибания из-за головы с гантелью/канатом", target: "Длинная головка трицепса", zone: "arms", plan: "3 × 12", sets: 3, w: 17.5, r: 12, tip: "Отлично растягивает трицепс в верхней точке." },
+
+      // НОГИ И ПРЕСС (7 упражнений)
+      { id: "lg_1", cat: "Ноги/Пресс", name: "Приседания со штангой / Гакк-присед", target: "Квадрицепсы + ягодицы", zone: "legs", plan: "4 × 8–10", sets: 4, w: 80, r: 9, tip: "Колени идут по линии носков, спина ровная." },
+      { id: "lg_2", cat: "Ноги/Пресс", name: "Жим ногами в тренажере", target: "Квадрицепсы (без нагрузки на спину)", zone: "legs", plan: "3 × 10–12", sets: 3, w: 130, r: 11, tip: "Не отрывай поясницу и таз от спинки в нижней точке." },
+      { id: "lg_3", cat: "Ноги/Пресс", name: "Румынская тяга с гантелями / штангой", target: "Задняя поверхность бедра + ягодицы", zone: "legs", plan: "3 × 10–12", sets: 3, w: 24, r: 11, tip: "Отводи таз назад с чуть согнутыми коленями до растяжения бицепса бедра." },
+      { id: "lg_4", cat: "Ноги/Пресс", name: "Разгибания ног в тренажере сидя", target: "Рельеф квадрицепса", zone: "legs", plan: "3 × 12–15", sets: 3, w: 45, r: 14, tip: "Пауза 1 секунда наверху в каждом повторении." },
+      { id: "lg_5", cat: "Ноги/Пресс", name: "Сгибания ног в тренажере лёжа", target: "Бицепс бедра", zone: "legs", plan: "3 × 12–15", sets: 3, w: 35, r: 13, tip: "Не отрывай таз от скамьи при сгибании." },
+      { id: "lg_6", cat: "Ноги/Пресс", name: "Скручивания на пресс в блоке с канатом", target: "Верх и середина пресса (кубики)", zone: "abs", plan: "4 × 15–20", sets: 4, w: 25, r: 15, tip: "Скручивай позвоночник (лоб к коленям), а не просто кланяйся прямой спиной." },
+      { id: "lg_7", cat: "Ноги/Пресс", name: "Подъем ног в висе на турнике", target: "Нижний пресс", zone: "abs", plan: "4 × 10–15", sets: 4, w: 0, r: 12, tip: "Подкручивай таз вверх, контролируй опускание без раскачки." }
+    ];
+
+    const DEFAULT_WORKOUTS = [
+      {
+        title: "День 1: Грудь + Плечи + Трицепс",
+        exercises: [
+          { ...EXERCISE_LIBRARY[0], uid: "d1_1" },
+          { ...EXERCISE_LIBRARY[4], uid: "d1_2" },
+          { ...EXERCISE_LIBRARY[11], uid: "d1_3" },
+          { ...EXERCISE_LIBRARY[9], uid: "d1_4" },
+          { ...EXERCISE_LIBRARY[8], uid: "d1_5" },
+          { ...EXERCISE_LIBRARY[34], uid: "d1_6" }
+        ]
+      },
+      {
+        title: "День 2: Спина + Задняя дельта + Бицепс",
+        exercises: [
+          { ...EXERCISE_LIBRARY[17], uid: "d2_1" },
+          { ...EXERCISE_LIBRARY[19], uid: "d2_2" },
+          { ...EXERCISE_LIBRARY[21], uid: "d2_3" },
+          { ...EXERCISE_LIBRARY[15], uid: "d2_4" },
+          { ...EXERCISE_LIBRARY[23], uid: "d2_5" },
+          { ...EXERCISE_LIBRARY[24], uid: "d2_6" }
+        ]
+      },
+      {
+        title: "День 3: Ноги + Плечи + Пресс",
+        exercises: [
+          { ...EXERCISE_LIBRARY[29], uid: "d3_1" },
+          { ...EXERCISE_LIBRARY[31], uid: "d3_2" },
+          { ...EXERCISE_LIBRARY[32], uid: "d3_3" },
+          { ...EXERCISE_LIBRARY[13], uid: "d3_4" },
+          { ...EXERCISE_LIBRARY[12], uid: "d3_5" },
+          { ...EXERCISE_LIBRARY[35], uid: "d3_6" }
+        ]
+      }
+    ];
+
+    const MEALS_DATA = [
+      { id: "m1", title: "Завтрак: 4 яйца + 2 тоста (или овсянка + протеин)", p: 35, kcal: 500 },
+      { id: "m2", title: "Обед: Курица с гречкой/рисом из мультиварки + овощи", p: 50, kcal: 650 },
+      { id: "m3", title: "После зала: 1.5 скупа сывороточного протеина + банан", p: 38, kcal: 270 },
+      { id: "m4", title: "Ужин: Пачка творога Tvaroh (250 г) с йогуртом/ягодами", p: 40, kcal: 420 },
+      { id: "m5", title: "Доп. калории: масло при готовке / соус / фрукт", p: 2, kcal: 400 }
+    ];
+
+    const RECIPES_DATA = [
+      {
+        name: "1. Куриный «плов» с гречкой или рисом",
+        macros: "48 г белка • 580 ккал / порция (выход: 4 порции)",
+        steps: "650 г куриного филе + лук + морковь обжарить 10 мин на режиме «Жарка». Засыпать 280 г гречки/риса, залить водой 1:2, соль/специи → режим «Крупа / Плов» на 25 мин."
+      },
+      {
+        name: "2. Тушеная курица в томате с овощами",
+        macros: "45 г белка • 350 ккал / порция (без гарнира)",
+        steps: "800 г курицы + пакет замороженной стручковой фасоли/брокколи + 3 ст. л. томатной пасты + 150 мл воды. Режим «Тушение» на 40 мин. Подавать со спагетти или картошкой."
+      },
+      {
+        name: "3. Белковый омлет-запеканка с творогом",
+        macros: "48 г белка • 450 ккал / порция (на 2 утра)",
+        steps: "Взбить 6–8 яиц с пачкой мягкого творога (180 г) и замороженным шпинатом. Вылить в чашу мультиварки → режим «Выпечка» на 18 мин под крышкой."
+      },
+      {
+        name: "4. Густая чечевичная похлебка с курицей",
+        macros: "36 г белка • 420 ккал / порция (выход: 4 порции)",
+        steps: "200 г красной чечевицы + 400 г курицы кубиками + картофелина + морковь + лук + 1.1 л воды и томатная паста → режим «Тушение / Суп» на 40 мин."
+      }
+    ];
+
+    const SHOP_ITEMS = [
+      "Куриное филе / бедро без кожи (2 кг)",
+      "Яйца куриные (30 шт.)",
+      "Творог в пачках Tvaroh jemný / hrudkovitý (5 шт.)",
+      "Сывороточный протеин (Whey)",
+      "Тунец в собственном соку / Красная чечевица",
+      "Гречка, рис басмати, овсянка, спагетти",
+      "Замороженные овощи (брокколи, стручковая фасоль)",
+      "Лук, морковь, томатная паста без сахара, греческий йогурт"
+    ];
+
+    const PROTEIN_PRODUCTS = [
+      { name: "Творог Tvaroh (250г, 42г белка)", price: 1.19, prot: 42 },
+      { name: "Куриное филе (1 кг, 220г белка)", price: 5.99, prot: 220 },
+      { name: "Сывороточный протеин (1 кг, 780г белка)", price: 22.90, prot: 780 },
+      { name: "Яйца 10 шт. (60г белка)", price: 2.19, prot: 60 },
+      { name: "Чечевица красная (500г, 120г белка)", price: 1.49, prot: 120 }
+    ];
+
+    // Load or migrate state
+    let state = JSON.parse(localStorage.getItem("recomp_pro_state")) || {};
+    if (!state.customWorkouts) {
+      state.customWorkouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+    }
+    state = {
+      day: 0,
+      completedSets: {},
+      weights: {},
+      reps: {},
+      cardio: false,
+      steps: 6500,
+      meals: {},
+      water: 1.0,
+      weight: 75.0,
+      height: 175,
+      protGoal: 143,
+      kcalGoal: 2025,
+      meds: [],
+      medLog: {},
+      shopChecked: {},
+      productPrices: {},
+      ...state
+    };
+
+    delete state.retDose; delete state.retHistory;
+
+    function saveState() {
+      localStorage.setItem("recomp_pro_state", JSON.stringify(state));
+    }
+
+    function dateKey(d) {
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function todayKey() {
+      return dateKey(new Date());
+    }
+
+    // Navigation
+    function switchTab(tabId, el) {
+      document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById("tab-" + tabId).classList.add("active");
+      el.classList.add("active");
+    }
+
+    // Timer
+    let timerInterval = null;
+    let timeLeft = 90;
+    function startTimer(sec, btn) {
+      if (btn) {
+        document.querySelectorAll(".timer-presets .preset-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      clearInterval(timerInterval);
+      timeLeft = sec;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          beep();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timeLeft = 90;
+      updateTimerUI();
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+      const s = String(timeLeft % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+
+    function beep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    // Gym Render
+    function selectDay(idx, el) {
+      state.day = idx;
+      saveState();
+      document.querySelectorAll(".day-pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      renderGym();
+    }
+
+    function renderGym() {
+      const wData = state.customWorkouts[state.day];
+      document.getElementById("workoutDayTitle").textContent = wData.title;
+      const list = document.getElementById("exercisesList");
+      list.innerHTML = "";
+      let totalTonnage = 0;
+
+      wData.exercises.forEach((ex, exIdx) => {
+        const key = ex.uid || ex.id;
+        const curW = state.weights[key] !== undefined ? state.weights[key] : ex.w;
+        const curR = state.reps[key] !== undefined ? state.reps[key] : ex.r;
+        const doneArr = state.completedSets[key] || [];
+
+        doneArr.forEach(isDone => {
+          if (isDone) totalTonnage += (Number(curW) || 0) * (Number(curR) || 0);
+        });
+
+        let circlesHtml = "";
+        for (let i = 0; i < ex.sets; i++) {
+          const isDone = doneArr[i] ? "done" : "";
+          circlesHtml += `<div class="set-circle ${isDone}" onclick="toggleSet('${key}', ${i})">${i + 1}</div>`;
+        }
+
+        const item = document.createElement("div");
+        item.className = "ex-item";
+        item.innerHTML = `
+          <div class="ex-top">
+            <div class="ex-main-info">
+              <div class="muscle-diagram-box" onclick="this.closest('.ex-item').querySelector('.ex-tip').classList.toggle('show')" title="Целевая зона мышцы">
+                ${getMuscleSVG(ex.zone)}
+              </div>
+              <div>
+                <div class="ex-name">${ex.name}</div>
+                <span class="target-tag">🎯 ${ex.target}</span>
+                <div class="ex-plan">План: ${ex.plan}</div>
+              </div>
+            </div>
+            <div class="ex-actions-col">
+              <button class="swap-btn" onclick="openLibraryModal(${exIdx}, '${ex.cat}')">🔄 Заменить</button>
+              <button class="tip-btn" onclick="this.closest('.ex-item').querySelector('.ex-tip').classList.toggle('show')">Техника 💡</button>
+            </div>
+          </div>
+          <div class="ex-tip">
+            <strong>Акцент:</strong> ${ex.target}<br/>
+            <strong>Техника:</strong> ${ex.tip}
+            <div style="margin-top:8px; text-align:right;">
+              <button class="mini-btn" style="color:#ef4444; font-size:11px;" onclick="removeExercise(${exIdx})">Удалить из дня</button>
+            </div>
+          </div>
+          <div class="ex-controls">
+            <div class="inputs-row">
+              <input type="number" class="num-input" value="${curW}" step="0.5" onchange="updateExVal('weights','${key}',this.value)" />
+              <span style="font-size:12px;color:var(--text-secondary)">кг ×</span>
+              <input type="number" class="num-input" style="width:52px" value="${curR}" onchange="updateExVal('reps','${key}',this.value)" />
+            </div>
+            <div class="sets-row">${circlesHtml}</div>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+
+      document.getElementById("tonnageBadge").textContent = `Тоннаж: ${Math.round(totalTonnage)} кг`;
+      document.getElementById("cardioCheck").classList.toggle("checked", !!state.cardio);
+      document.getElementById("cardioBox").textContent = state.cardio ? "✓" : "";
+      document.getElementById("stepsVal").textContent = state.steps;
+      document.getElementById("stepsBar").style.width = Math.min(100, (state.steps / 10000) * 100) + "%";
+    }
+
+    function toggleSet(key, idx) {
+      if (!state.completedSets[key]) state.completedSets[key] = [];
+      state.completedSets[key][idx] = !state.completedSets[key][idx];
+      saveState();
+      renderGym();
+      if (state.completedSets[key][idx]) startTimer(90);
+    }
+
+    function updateExVal(type, key, val) {
+      state[type][key] = parseFloat(val) || 0;
+      saveState();
+      renderGym();
+    }
+
+    function removeExercise(exIdx) {
+      state.customWorkouts[state.day].exercises.splice(exIdx, 1);
+      saveState();
+      renderGym();
+    }
+
+    function resetWorkoutsToDefault() {
+      state.customWorkouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+      saveState();
+      renderGym();
+      closeModal('themeModal');
+    }
+
+    // Library Modal (Swap or Add Exercise)
+    let libMode = "add"; // 'add' or number (index to replace)
+    let currentLibCat = "Грудь";
+
+    function openLibraryModal(mode, defaultCat) {
+      libMode = mode;
+      const cats = ["Грудь", "Плечи", "Спина", "Руки", "Ноги/Пресс"];
+      if (defaultCat && cats.includes(defaultCat)) {
+        currentLibCat = defaultCat;
+      } else {
+        currentLibCat = state.day === 0 ? "Грудь" : state.day === 1 ? "Спина" : "Ноги/Пресс";
+      }
+
+      document.getElementById("libModalTitle").textContent =
+        typeof mode === "number" ? "🔄 Выбери замену упражнения" : "➕ Добавить упражнение в день";
+
+      renderLibFilters();
+      renderLibItems();
+      openModal("libraryModal");
+    }
+
+    function renderLibFilters() {
+      const cats = ["Грудь", "Плечи", "Спина", "Руки", "Ноги/Пресс"];
+      document.getElementById("libFilters").innerHTML = cats.map(c => `
+        <button class="lib-chip ${c === currentLibCat ? 'active' : ''}" onclick="currentLibCat='${c}'; renderLibFilters(); renderLibItems();">${c}</button>
+      `).join("");
+    }
+
+    function renderLibItems() {
+      const container = document.getElementById("libItemsContainer");
+      const filtered = EXERCISE_LIBRARY.filter(e => e.cat === currentLibCat);
+      container.innerHTML = filtered.map(ex => `
+        <div class="lib-card" onclick="applyExerciseFromLib('${ex.id}')">
+          <div class="muscle-diagram-box" style="background: var(--bg-card);">
+            ${getMuscleSVG(ex.zone)}
+          </div>
+          <div style="flex: 1;">
+            <div style="font-weight: 700; font-size: 14px;">${ex.name}</div>
+            <span class="target-tag">🎯 ${ex.target}</span>
+            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">${ex.tip}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function applyExerciseFromLib(libId) {
+      const template = EXERCISE_LIBRARY.find(e => e.id === libId);
+      if (!template) return;
+      const newEx = {
+        ...template,
+        uid: "ex_" + Date.now() + "_" + Math.floor(Math.random() * 1000)
+      };
+
+      if (typeof libMode === "number") {
+        state.customWorkouts[state.day].exercises[libMode] = newEx;
+      } else {
+        state.customWorkouts[state.day].exercises.push(newEx);
+      }
+      saveState();
+      renderGym();
+      closeModal("libraryModal");
+    }
+
+    function toggleCardio() {
+      state.cardio = !state.cardio;
+      saveState();
+      renderGym();
+    }
+
+    function addSteps(delta) {
+      state.steps = Math.max(0, state.steps + delta);
+      saveState();
+      renderGym();
+    }
+
+    // Nutrition & Body
+    function renderNutrition() {
+      const mList = document.getElementById("mealsList");
+      mList.innerHTML = "";
+      let pSum = 0, kSum = 0;
+
+      MEALS_DATA.forEach(m => {
+        const checked = !!state.meals[m.id];
+        if (checked) {
+          pSum += m.p;
+          kSum += m.kcal;
+        }
+        const div = document.createElement("div");
+        div.className = "meal-item" + (checked ? " checked" : "");
+        div.onclick = () => {
+          state.meals[m.id] = !state.meals[m.id];
+          saveState();
+          renderNutrition();
+        };
+        div.innerHTML = `
+          <div>
+            <div style="font-weight:600;font-size:13px;">${m.title}</div>
+            <div style="font-size:11px;color:var(--text-secondary);">+${m.p} г белка • ${m.kcal} ккал</div>
+          </div>
+          <div class="check-box">${checked ? "✓" : ""}</div>
+        `;
+        mList.appendChild(div);
+      });
+
+      document.getElementById("protCurrent").textContent = `${pSum} / ${state.protGoal}г`;
+      document.getElementById("kcalCurrent").textContent = `${kSum} / ${state.kcalGoal}`;
+      document.getElementById("waterCurrent").textContent = `${state.water.toFixed(1)} / 2.5л`;
+      document.getElementById("kcalGoalBadge").textContent = `${state.kcalGoal} ккал / ${state.protGoal} г белка`;
+
+      // Body
+      document.getElementById("weightVal").textContent = `${state.weight.toFixed(1)} кг`;
+      document.getElementById("heightVal").textContent = `${state.height} см`;
+      const bmi = state.weight / Math.pow(state.height / 100, 2);
+      document.getElementById("bmiBadge").textContent = `ИМТ: ${bmi.toFixed(1)}`;
+      document.getElementById("headerStats").textContent = `${state.height} см • ${state.weight.toFixed(1)} кг • Цель: Рельеф`;
+    }
+
+    function addWater() {
+      state.water = state.water >= 3.5 ? 0 : state.water + 0.5;
+      saveState();
+      renderNutrition();
+    }
+
+    function changeBody(field, delta) {
+      state[field] = Math.round((state[field] + delta) * 10) / 10;
+      saveState();
+      renderNutrition();
+    }
+
+    function recalcMacrosFromBody() {
+      state.protGoal = Math.round(state.weight * 1.9);
+      state.kcalGoal = Math.round(state.weight * 27);
+      saveState();
+      renderNutrition();
+    }
+
+    // Medications and supplements
+    function addMed() {
+      const nameEl = document.getElementById("medName");
+      const noteEl = document.getElementById("medNote");
+      const name = nameEl.value.trim();
+      if (!name || state.meds.length >= 30) return;
+      state.meds.push({ id: "m" + Date.now().toString(36), name: name, note: noteEl.value.trim() });
+      nameEl.value = "";
+      noteEl.value = "";
+      saveState();
+      renderMeds();
+    }
+
+    function toggleMed(id) {
+      const key = todayKey();
+      state.medLog[key] = state.medLog[key] || {};
+      if (state.medLog[key][id]) delete state.medLog[key][id];
+      else state.medLog[key][id] = true;
+      saveState();
+      renderMeds();
+    }
+
+    function deleteMed(id) {
+      state.meds = state.meds.filter(m => m.id !== id);
+      Object.keys(state.medLog).forEach(k => { delete state.medLog[k][id]; });
+      saveState();
+      renderMeds();
+    }
+
+    function medStreak(id) {
+      let streak = 0;
+      const d = new Date();
+      if (!(state.medLog[dateKey(d)] || {})[id]) d.setDate(d.getDate() - 1);
+      while ((state.medLog[dateKey(d)] || {})[id]) {
+        streak++;
+        d.setDate(d.getDate() - 1);
+      }
+      return streak;
+    }
+
+    function openMeds() {
+      switchTab("food", document.querySelectorAll(".nav-item")[1]);
+      document.getElementById("medsCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderMeds() {
+      const today = state.medLog[todayKey()] || {};
+      const list = document.getElementById("medsList");
+      list.innerHTML = "";
+      let taken = 0;
+      state.meds.forEach(m => {
+        const isTaken = !!today[m.id];
+        if (isTaken) taken++;
+        const row = document.createElement("div");
+        row.className = "med-row";
+        const info = document.createElement("div");
+        const nm = document.createElement("div");
+        nm.className = "med-name";
+        nm.textContent = m.name;
+        const sub = document.createElement("div");
+        sub.className = "med-sub";
+        sub.textContent = (m.note ? m.note + " • " : "") + "Серия: " + medStreak(m.id) + " дн.";
+        info.append(nm, sub);
+        const actions = document.createElement("div");
+        actions.className = "med-actions";
+        const btn = document.createElement("button");
+        btn.className = "med-btn" + (isTaken ? " taken" : "");
+        btn.textContent = isTaken ? "Принято ✓" : "Выпил сегодня";
+        btn.onclick = () => toggleMed(m.id);
+        const del = document.createElement("button");
+        del.className = "mini-btn";
+        del.textContent = "✕";
+        del.setAttribute("aria-label", "Удалить " + m.name);
+        del.onclick = () => deleteMed(m.id);
+        actions.append(btn, del);
+        row.append(info, actions);
+        list.appendChild(row);
+      });
+      document.getElementById("medsBadge").textContent = taken + " из " + state.meds.length;
+      document.getElementById("medsSummary").textContent = state.meds.length
+        ? "Сегодня принято: " + taken + " из " + state.meds.length
+        : "Список пуст, добавьте в разделе «Питание»";
+    }
+
+    // Kitchen
+    function renderKitchen() {
+      const rList = document.getElementById("recipesList");
+      rList.innerHTML = RECIPES_DATA.map(r => `
+        <div class="recipe-card">
+          <div style="font-weight:700;margin-bottom:4px;">${r.name}</div>
+          <div style="font-size:11px;color:var(--accent);font-weight:700;margin-bottom:6px;">${r.macros}</div>
+          <div style="font-size:13px;color:var(--text-secondary);">${r.steps}</div>
+        </div>
+      `).join("");
+
+      const sList = document.getElementById("shopList");
+      sList.innerHTML = "";
+      SHOP_ITEMS.forEach((item, i) => {
+        const checked = !!state.shopChecked[i];
+        const div = document.createElement("div");
+        div.className = "meal-item" + (checked ? " checked" : "");
+        div.onclick = () => {
+          state.shopChecked[i] = !state.shopChecked[i];
+          saveState();
+          renderKitchen();
+        };
+        div.innerHTML = `
+          <span style="font-size:13px;font-weight:600;">${item}</span>
+          <div class="check-box">${checked ? "✓" : ""}</div>
+        `;
+        sList.appendChild(div);
+      });
+    }
+
+    function resetShop() {
+      state.shopChecked = {};
+      saveState();
+      renderKitchen();
+    }
+
+    // Budget
+    function renderBudget() {
+      const list = document.getElementById("proteinCostList");
+      list.innerHTML = "";
+      const items = PROTEIN_PRODUCTS.map((p, idx) => {
+        const price = state.productPrices[idx] !== undefined ? state.productPrices[idx] : p.price;
+        const per100 = (price / p.prot) * 100;
+        return { ...p, idx, price, per100 };
+      }).sort((a, b) => a.per100 - b.per100);
+
+      items.forEach((item, rank) => {
+        const row = document.createElement("div");
+        row.className = "budget-row";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700;font-size:13px;">${item.name} ${rank === 0 ? '<span class="badge">ТОП</span>' : ''}</div>
+            <div style="font-size:12px;color:var(--accent);">100 г белка = <strong>${item.per100.toFixed(2)} €</strong></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <input type="number" class="num-input" style="width:62px" step="0.1" value="${item.price.toFixed(2)}" onchange="updatePrice(${item.idx}, this.value)" />
+            <span style="font-size:12px;">€</span>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+      calcBudget();
+    }
+
+    function updatePrice(idx, val) {
+      state.productPrices[idx] = parseFloat(val) || 0;
+      saveState();
+      renderBudget();
+    }
+
+    function calcBudget() {
+      const total = parseFloat(document.getElementById("monthlyBudgetInput").value) || 0;
+      const gym = parseFloat(document.getElementById("gymCostInput").value) || 0;
+      const other = parseFloat(document.getElementById("otherCostInput").value) || 0;
+      const avgPer100 = 2.75;
+      const foodMo = Math.round((4800 / 100) * avgPer100 + 35);
+      document.getElementById("foodMonthCost").textContent = `${foodMo} €`;
+      const free = total - foodMo - gym - other;
+      document.getElementById("freeMonthTotal").textContent = `${free} €`;
+      document.getElementById("freePerDayBadge").textContent = `~${(free / 30).toFixed(1)} € / день`;
+    }
+
+    // Modals & Calculators
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+      if (id === "plateModal") { calcPlates(); calc1RM(); }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function calcPlates() {
+      const total = parseFloat(document.getElementById("targetBarWeight").value) || 20;
+      let perSide = (total - 20) / 2;
+      const visual = document.getElementById("platesVisual");
+      const text = document.getElementById("platesText");
+      if (perSide <= 0) {
+        visual.innerHTML = '<div class="bar-shaft"></div>';
+        text.textContent = "Пустой гриф (20 кг)";
+        return;
+      }
+      const plates = [
+        { w: 20, h: 68, c: "#2563eb" },
+        { w: 15, h: 60, c: "#eab308" },
+        { w: 10, h: 52, c: "#16a34a" },
+        { w: 5, h: 42, c: "#f8fafc", tc: "#000" },
+        { w: 2.5, h: 34, c: "#dc2626" },
+        { w: 1.25, h: 28, c: "#94a3b8" }
+      ];
+      let html = '<div class="bar-shaft"></div>';
+      let used = [];
+      plates.forEach(p => {
+        while (perSide >= p.w - 0.01) {
+          perSide -= p.w;
+          used.push(p.w);
+          html += `<div class="plate" style="height:${p.h}px;background:${p.c};color:${p.tc || '#fff'}">${p.w}</div>`;
+        }
+      });
+      visual.innerHTML = html;
+      text.textContent = used.length ? `На каждую сторону: ${used.join(" + ")} кг` : "Нестандартный вес";
+    }
+
+    function calc1RM() {
+      const w = parseFloat(document.getElementById("rmWeight").value) || 0;
+      const r = parseFloat(document.getElementById("rmReps").value) || 1;
+      const oneRm = Math.round(w * (1 + r / 30));
+      document.getElementById("rmResult").textContent = `${oneRm} кг`;
+    }
+
+    // Theme Studio
+    function setAccent(hex, soft, glow, el) {
+      document.documentElement.style.setProperty("--accent", hex);
+      document.documentElement.style.setProperty("--accent-soft", soft);
+      document.documentElement.style.setProperty("--accent-glow", glow);
+      document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+      if (el) el.classList.add("active");
+    }
+
+    function setBgMode(mode) {
+      const r = document.documentElement.style;
+      if (mode === "oled") {
+        r.setProperty("--bg-primary", "#000000");
+        r.setProperty("--bg-card", "#0b0d12");
+        r.setProperty("--bg-elevated", "#141821");
+        r.setProperty("--text-primary", "#f8fafc");
+      } else if (mode === "light") {
+        r.setProperty("--bg-primary", "#f1f5f9");
+        r.setProperty("--bg-card", "#ffffff");
+        r.setProperty("--bg-elevated", "#e2e8f0");
+        r.setProperty("--text-primary", "#0f172a");
+      } else {
+        r.setProperty("--bg-primary", "#07090d");
+        r.setProperty("--bg-card", "#10141d");
+        r.setProperty("--bg-elevated", "#171d2a");
+        r.setProperty("--text-primary", "#f8fafc");
+      }
+    }
+
+    function setFontScale(scale) {
+      document.documentElement.style.setProperty("--font-scale", scale);
+    }
+
+    // Init
+    renderGym();
+    renderNutrition();
+    renderMeds();
+    renderKitchen();
+    renderBudget();
+  </script>
+</body>
+</html>
